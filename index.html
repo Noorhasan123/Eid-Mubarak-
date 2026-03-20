@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Eid Mubarak</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: radial-gradient(circle at top, #0f2027, #203a43, #2c5364);
+    color: white;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+/* Moon */
+.moon {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 80px;
+    height: 80px;
+    background: #f5f3ce;
+    border-radius: 50%;
+    box-shadow: 0 0 40px #fff;
+}
+
+/* Stars */
+.star {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: white;
+    animation: twinkle 2s infinite alternate;
+}
+@keyframes twinkle {
+    from {opacity: 0.3;}
+    to {opacity: 1;}
+}
+
+/* Container */
+.container {
+    margin-top: 140px;
+    width: 90%;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 20px;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(10px);
+}
+
+h1 {
+    font-size: 8vw;
+    text-shadow: 0 0 20px gold;
+}
+
+/* Press anywhere text */
+.press-music {
+    margin-top: 20px;
+    font-size: 16px;
+    color: #ffd700;
+    text-shadow: 0 0 8px gold;
+}
+
+/* Typing */
+.typing {
+    font-size: 16px;
+    margin-top: 20px;
+    line-height: 1.6;
+    border-right: 2px solid white;
+    display: inline-block;
+    white-space: pre-line;
+    animation: blink 1s infinite;
+}
+@keyframes blink { 50% {border-color: transparent;} }
+
+.name {
+    margin-top: 20px;
+    font-size: 20px;
+    color: gold;
+    animation: glow 1.5s infinite alternate, floatText 3s ease-in-out infinite;
+}
+
+@keyframes floatText {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+    100% { transform: translateY(0); }
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 10px gold; }
+    to { text-shadow: 0 0 25px gold, 0 0 50px orange; }
+}
+
+/* Buttons */
+.btn {
+    width: 100%;
+    margin-top: 10px;
+    padding: 12px;
+    border-radius: 25px;
+    background: gold;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+input {
+    width: 95%;
+    padding: 12px;
+    border-radius: 20px;
+    border: none;
+    margin-top: 15px;
+    text-align: center;
+}
+
+/* Firework */
+.firework {
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    background: gold;
+    border-radius: 50%;
+    animation: explode 1s ease-out forwards;
+}
+@keyframes explode {
+    to { transform: translate(var(--x), var(--y)); opacity: 0; }
+}
+
+/* Floating hearts/candles */
+@keyframes floatUp {
+    from {transform: translateY(0); opacity:1;}
+    to {transform: translateY(-100vh); opacity:0;}
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+    h1 { font-size: 28px; }
+    .typing { font-size: 15px; }
+    .name { font-size: 16px; }
+    .press-music { font-size: 14px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="moon"></div>
+
+<div class="container">
+    <h1>🌙 Eid Mubarak 🎉</h1>
+
+    <div class="press-music">📌 Press anywhere to start music 🎵</div>
+
+    <div class="typing" id="text"></div>
+
+    <input type="text" id="username" placeholder="Apna naam likho...">
+
+    <button class="btn" onclick="setName()">✨ Set Name</button>
+
+    <div class="name">
+        ✨ Mere taraf se Eid Mubarak ✨ <br>
+        — Noor Hasan 💖
+    </div>
+
+    <button class="btn" onclick="boom()">🎆 Celebrate</button>
+
+    <button class="btn" onclick="shareWhatsApp()">📤 Share</button>
+</div>
+
+<audio id="music" preload="auto">
+    <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+// ⭐ Stars
+let starCount = window.innerWidth < 500 ? 50 : 120;
+for(let i=0;i<starCount;i++){
+    let star = document.createElement("div");
+    star.className="star";
+    star.style.top = Math.random()*100 + "%";
+    star.style.left = Math.random()*100 + "%";
+    document.body.appendChild(star);
+}
+
+// ✍️ Shayari
+let message = `Chand ki roshni, apno ka pyar,
+Har khushi ho aapke paas har baar ❤️
+
+Eid ka din laaye khushiyan hazaar,
+Mubarak ho aapko Eid ka tyohar 🌙✨
+
+Dua hai rab se har din ho roshan,
+Khushiyon se bhara rahe aapka daaman 💖
+
+Har gham door ho, har sapna ho poora,
+Eid laaye aapke liye khushiyon ka noor ✨`;
+
+let i = 0;
+function type() {
+    if(i < message.length){
+        document.getElementById("text").innerHTML += message.charAt(i);
+        i++;
+        setTimeout(type, 40);
+    }
+}
+type();
+
+// 🎆 Fireworks
+function createFirework(x, y){
+    let particleCount = window.innerWidth < 500 ? 15 : 30;
+    for(let i=0;i<particleCount;i++){
+        let f = document.createElement("div");
+        f.className="firework";
+        f.style.left = x + "px";
+        f.style.top = y + "px";
+        f.style.setProperty('--x', (Math.random()*200-100)+'px');
+        f.style.setProperty('--y', (Math.random()*200-100)+'px');
+        document.body.appendChild(f);
+        setTimeout(()=>f.remove(),1000);
+    }
+}
+
+function boom(){
+    createFirework(window.innerWidth/2, window.innerHeight/2);
+}
+
+// 🎵 Music
+let music;
+window.onload = () => {
+    music = document.getElementById("music");
+};
+
+function playMusic(){
+    if(!music) return;
+    music.muted = false;
+    music.volume = 1;
+    music.play().catch(()=>{});
+}
+
+// 👤 Set name
+function setName(){
+    let name = document.getElementById("username").value;
+    if(name.trim() !== ""){
+        document.querySelector(".name").innerHTML =
+        `✨ Eid Mubarak ✨ <br> — ${name} 💖`;
+    }
+}
+
+// URL Name
+function getNameFromURL(){
+    let params = new URLSearchParams(window.location.search);
+    let name = params.get("name");
+
+    if(name){
+        document.querySelector(".name").innerHTML =
+        `✨ Eid Mubarak ✨ <br> — ${name} 💖`;
+    }
+}
+getNameFromURL();
+
+// WhatsApp Share
+function shareWhatsApp(){
+    let name = document.getElementById("username").value || "Dost";
+    let baseUrl = window.location.origin + window.location.pathname;
+    let finalUrl = baseUrl + "?name=" + encodeURIComponent(name);
+
+    let text = `🌙 Eid Mubarak ${name}! 🎉\n👉 ${finalUrl}`;
+    window.open(`https://wa.me/?text=${encodeURIComponent(text)}`);
+}
+
+// 💖 Hearts + 🕯️ Candle
+setInterval(()=>{
+    let el = document.createElement("div");
+    let items = ["💖","🕯️"];
+    el.innerHTML = items[Math.floor(Math.random()*items.length)];
+    el.style.position = "absolute";
+    el.style.left = Math.random()*100 + "%";
+    el.style.top = "100%";
+    el.style.fontSize = "22px";
+    el.style.animation = "floatUp 4s linear";
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(),4000);
+}, 700);
+
+// Click anywhere to start music
+let started = false;
+document.body.addEventListener("click", ()=>{
+    if(!started){
+        playMusic();
+        started = true;
+    }
+}, { once: true });
+
+</script>
+
+</body>
+</html>
